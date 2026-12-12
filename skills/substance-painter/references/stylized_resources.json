@@ -1,0 +1,1021 @@
+{
+  "bakers": {
+    "Curvature": {
+      "NbSecondary": {
+        "value": "32"
+      },
+      "SamplingRadius": {
+        "value": "0.0010000000474974513"
+      },
+      "MaxDistanceRelativeScale": {
+        "value": "True"
+      },
+      "FilterMethodSecondary": {
+        "value": "0",
+        "enums": {
+          "Always": 0,
+          "Only Same Mesh Name": 1
+        }
+      },
+      "AutoMinMax": {
+        "value": "True"
+      },
+      "TonemappingMin": {
+        "value": "-1.0"
+      },
+      "TonemappingMax": {
+        "value": "1.0"
+      }
+    },
+    "AO": {
+      "NbSecondary": {
+        "value": "64"
+      },
+      "MinDistance": {
+        "value": "9.999999747378752e-06"
+      },
+      "MaxDistance": {
+        "value": "1.0"
+      },
+      "MaxDistanceRelativeScale": {
+        "value": "True"
+      },
+      "Spread": {
+        "value": "180.0"
+      },
+      "Distribution": {
+        "value": "1",
+        "enums": {
+          "Uniform": 0,
+          "Cosine": 1
+        }
+      },
+      "IgnoreBackfaceSecondary": {
+        "value": "0",
+        "enums": {
+          "Never": 0,
+          "Always": 1,
+          "By Mesh Name": 2
+        }
+      },
+      "FilterMethodSecondary": {
+        "value": "0",
+        "enums": {
+          "Always": 0,
+          "Only Same Mesh Name": 1
+        }
+      },
+      "Attenuation": {
+        "value": "2",
+        "enums": {
+          "None": 0,
+          "Smooth": 1,
+          "Linear": 2
+        }
+      },
+      "GroundPlane": {
+        "value": "False"
+      },
+      "GroundOffset": {
+        "value": "0.0"
+      }
+    },
+    "ID": {
+      "ColorSource": {
+        "value": "0",
+        "enums": {
+          "Vertex Color": 0,
+          "Material Color": 1,
+          "File ID": 2,
+          "Mesh ID / Polygroup": 3
+        }
+      },
+      "ColorGenerator": {
+        "value": "1",
+        "enums": {
+          "Random": 0,
+          "Hue Shift": 1,
+          "Grayscale": 2
+        }
+      }
+    }
+  },
+  "resources": {
+    "baked_lighting_stylized": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "baked_lighting_stylized/baked_lighting_stylized"
+      },
+      "image_inputs": [
+        "ambient_occlusion",
+        "curvature",
+        "normal_base",
+        "world_space_normals"
+      ],
+      "image_outputs": [
+        "baseColor",
+        "diffuse"
+      ],
+      "params": {
+        "input": 0,
+        "output": 0,
+        "dielectric_reflectance": 0.03999999910593033,
+        "diffuse_ao": 0.0,
+        "diffuse_cavity": 0.0,
+        "specular_ao": 0.0,
+        "specular_cavity": 0.0,
+        "cavity_smoothness": 0.25,
+        "edges_intensity": 0.0,
+        "edges_smoothness": 0.0,
+        "normal_type": 1,
+        "height_intensity": 1.0,
+        "sun_intensity": 1.0,
+        "sun_horizontal_angle": 0.0,
+        "sun_vertical_angle": 0.125,
+        "sun_color": "<substance_painter.colormanagement.Color object at 0x0000025184EC3C90>",
+        "sky_intensity": 1.0,
+        "sky_color": "<substance_painter.colormanagement.Color object at 0x0000025184EC3CD0>",
+        "horizon_color": "<substance_painter.colormanagement.Color object at 0x0000025184EC3D10>",
+        "ground_Color": "<substance_painter.colormanagement.Color object at 0x0000025184EC3D50>",
+        "light_1_horizontal_angle": 0.25,
+        "light_1_vertical_angle": 0.125,
+        "light_1_intensity": 0.0,
+        "light_1_color": "<substance_painter.colormanagement.Color object at 0x0000025184EC3D90>",
+        "light_2_horizontal_angle": 0.5,
+        "light_2_vertical_angle": 0.125,
+        "light_2_intensity": 0.0,
+        "light_2_color": "<substance_painter.colormanagement.Color object at 0x0000025184EC3E10>"
+      }
+    },
+    "blur_slope": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "blur_slope/blur_slope"
+      },
+      "image_inputs": [
+        "input_noise"
+      ],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "intensity": 0.10000000149011612,
+        "intensity_divider": 1,
+        "mode_blend": 1,
+        "quality": 1.0,
+        "source_type": 0,
+        "noise_blur": 0.0,
+        "noise_level": 0.5,
+        "noise_contrast": 0.0,
+        "noise_scale": 1.0
+      }
+    },
+    "bevel": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "bevel/bevel"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "uv_tiling": 0,
+        "distance": -0.10000000149011612,
+        "bevel_mode": 0,
+        "smoothing": 0.0,
+        "non_uniform_blur": 0
+      }
+    },
+    "blur": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "blur/blur"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "intensity": 0.5,
+        "blur_tilling": 0
+      }
+    },
+    "sharpen": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "sharpen/sharpen"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "intensity": 1.0
+      }
+    },
+    "hsl_perceptive": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "hsl_perceptive/hsl_perceptive"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "mode": 1,
+        "hue": 0.5,
+        "saturation": 0.5,
+        "luminosity": 0.5
+      }
+    },
+    "matfx_oil_paint": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "matfx_oil_paint/matfx_oil_paint"
+      },
+      "image_inputs": [
+        "input_image"
+      ],
+      "image_outputs": [
+        "basecolor",
+        "normal",
+        "roughness",
+        "metallic",
+        "height",
+        "diffuse",
+        "specular",
+        "glossiness"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "input_type": 0,
+        "effect_intensity": 1.0,
+        "fine_details": 1.0,
+        "output_sharpness": 0.25,
+        "roughness": 0.4000000059604645,
+        "roughness_variation": 0.5,
+        "roughness_details": 1.0,
+        "normal_intensity": 1.0,
+        "normal_strokes_direction_influence": 0.10000000149011612,
+        "input_image_contrast": 0.0,
+        "input_image_hue": 0.0,
+        "input_image_saturation": 0.0,
+        "input_image_luminosity": 0.0,
+        "strokes_global_scale_multipier": 1.0,
+        "strokes_scale_random": 0.0,
+        "strokes_size": [
+          1.0,
+          0.30000001192092896
+        ],
+        "strokes_size_random": [
+          0.25,
+          0.25
+        ],
+        "strokes_random_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "strokes_hardness": 1.0,
+        "strokes_automatic_orientation_mutliplier": 1.0,
+        "strokes_orientation_smoothness": 2.0,
+        "highlights_enabled": 1,
+        "highlights_strokes_grid_subdivision": 7,
+        "highlights_strokes_size": 0.10000000149011612,
+        "highlights_strokes_size_from_details": 0.699999988079071,
+        "highlights_warp_intensity": 0.009999999776482582,
+        "midtones_enabled": 1,
+        "midtones_strokes_grid_subdivision": 8,
+        "midtones_strokes_size": 0.15000000596046448,
+        "midtones_strokes_size_from_details": 0.800000011920929,
+        "midtones_warp_intensity": 0.009999999776482582,
+        "shadows_enabled": 1,
+        "shadows_strokes_grid_subdivision": 6,
+        "shadows_strokes_size": 0.4000000059604645,
+        "shadows_strokes_size_from_details": 0.699999988079071,
+        "shadows_warp_intensity": 0.009999999776482582,
+        "background_enabled": 1,
+        "background_grid_subdivision": 5,
+        "background_strokes_size": 0.3499999940395355,
+        "background_warp_intensity": 0.10000000149011612,
+        "contour_amount": 0.5,
+        "contour_thickness": 2.0,
+        "canvas_texture_intensity": 0.10000000149011612,
+        "canvas_fibers_count": 1024
+      }
+    },
+    "matfx_hbao": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "matfx_hbao/matfx_hbao"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "ambientOcclusion"
+      ],
+      "params": {
+        "input_type": 1,
+        "height_depth": 0.05000000074505806,
+        "radius": 0.30000001192092896,
+        "Intensity": 0.0,
+        "normal_format": 0,
+        "height_intensity": 1.0,
+        "relief_balance": 0.15000000596046448
+      }
+    },
+    "matfinish_hammered": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "matfinish_hammered/matfinish_hammered"
+      },
+      "image_inputs": [
+        "position",
+        "world_space_normals"
+      ],
+      "image_outputs": [
+        "normal",
+        "roughness",
+        "glossiness"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "tile": 2,
+        "intensity": 0.5,
+        "triplanar": 0,
+        "rotation": 0.0
+      }
+    },
+    "matfinish_brushed_linear": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "matfinish_brushed_linear/matfinish_brushed_linear"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "normal",
+        "roughness",
+        "glossiness"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "tile": 4,
+        "intensity": 0.5,
+        "length": 0.8500000238418579,
+        "rotation": 0.0
+      }
+    },
+    "warp": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "warp/warp"
+      },
+      "image_inputs": [
+        "input_noise"
+      ],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "warp_mode": 1,
+        "intensity": 0.10000000149011612,
+        "intensity_divider": 10,
+        "warpangle": 0.0,
+        "blending_mode": 1,
+        "source_type": 0,
+        "noise_blur": 0.0,
+        "noise_level": 0.5,
+        "noise_contrast": 0.0,
+        "noise_scale": 1.0
+      }
+    },
+    "gradient": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "gradient/gradient"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "display_debug": 0,
+        "grayscale_type": 2,
+        "Intensity": 0.0,
+        "Position": 0.5,
+        "Contrast": 0.0,
+        "invert": 0,
+        "color_quantity": 3,
+        "blend_linear_srgb": 1,
+        "color1": "<substance_painter.colormanagement.Color object at 0x0000025184ECAE50>",
+        "color1_position": 0.0,
+        "color2": "<substance_painter.colormanagement.Color object at 0x0000025184ECAE90>",
+        "color2_position": 0.5,
+        "color3": "<substance_painter.colormanagement.Color object at 0x0000025184ECAED0>",
+        "color3_position": 1.0,
+        "color4": "<substance_painter.colormanagement.Color object at 0x0000025184ECAF10>",
+        "color4_position": 1.0,
+        "color5": "<substance_painter.colormanagement.Color object at 0x0000025184ECAF50>",
+        "color5_position": 1.0,
+        "color6": "<substance_painter.colormanagement.Color object at 0x0000025184ECAF90>",
+        "color6_position": 1.0,
+        "color7": "<substance_painter.colormanagement.Color object at 0x0000025184ECAFD0>",
+        "color7_position": 1.0,
+        "color8": "<substance_painter.colormanagement.Color object at 0x0000025184ECB010>",
+        "color8_position": 1.0,
+        "color9": "<substance_painter.colormanagement.Color object at 0x0000025184ECB050>",
+        "color9_position": 1.0,
+        "color10": "<substance_painter.colormanagement.Color object at 0x0000025184ECB0D0>",
+        "color10_position": 1.0
+      }
+    },
+    "mask_outline": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "mask_outline/mask_outline"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "mask_position": 1,
+        "switch": 1,
+        "input_threshold": 1.0,
+        "width": 0.05000000074505806,
+        "blur": 0.0,
+        "curve": 0.0
+      }
+    },
+    "contrast_luminosity": {
+      "usage": "filter",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "contrast_luminosity/contrast_luminosity"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "Contrast": 0.0,
+        "Luminosity": 0.0
+      }
+    },
+    "mg_mask_editor": {
+      "usage": "generator",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "mg_mask_editor/mg_mask_editor"
+      },
+      "image_inputs": [
+        "texture",
+        "texture_sec",
+        "world_space_normals",
+        "position",
+        "thickness",
+        "curvature",
+        "ambient_occlusion",
+        "micro_normal",
+        "micro_height"
+      ],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "global_invert": 0,
+        "global_blur": 0.0,
+        "global_balance": 0.5,
+        "global_contrast": 0.0,
+        "texutre_invert": 0,
+        "texture_grayscale_mode": 2,
+        "texture_blendmode": 7,
+        "texture_scale": 1.0,
+        "texture_contrast": 0.0,
+        "texture_brightness": 0.0,
+        "texture_triplanar": 0,
+        "texture_triplanar_contrast": 0.5,
+        "texture_nonsquare": 1,
+        "texture_opacity": 0.0,
+        "texture2_invert": 0,
+        "texture2_grayscale_mode": 2,
+        "texture2_blendmode": 7,
+        "texture2_scale": 1.0,
+        "texture2_contrast": 0.0,
+        "texture2_brightness": 0.0,
+        "texture2_triplanar": 0,
+        "texture2_triplanar_contrast": 0.5,
+        "texture2_nonsquare": 1,
+        "texture2_opacity": 0.0,
+        "ao_invert": 0,
+        "ao_blendmode": 3,
+        "ao_blur": 0.0,
+        "ao_balance": 0.5,
+        "ao_contrast": 0.0,
+        "ao_opacity": 0.0,
+        "curvature_invert": 0,
+        "curvature_blendmode": 1,
+        "curvature_mode": 1,
+        "curvature_sharp": 1.0,
+        "curvature_fine": 0.8999999761581421,
+        "curvature_soft": 0.75,
+        "curvature_medium": 0.5,
+        "curvature_large": 0.25,
+        "curvature_big": 0.15000000596046448,
+        "curvature_huge": 0.10000000149011612,
+        "curvature_contrast": 0.0,
+        "curvature_brightness": 0.0,
+        "curvature_opacity": 0.5,
+        "ws_invert": 0,
+        "ws_blendmode": 1,
+        "ws_blur": 0.0,
+        "ws_balance": 0.5,
+        "ws_contrast": 0.0,
+        "ws_brightness": 0.0,
+        "ws_direction_rightleft_invert": 0,
+        "ws_direction_rightleft_blendmode": 1,
+        "ws_direction_rightleft_opacity": 0.0,
+        "ws_direction_topbottom_invert": 0,
+        "ws_direction_topbottom_blendmode": 1,
+        "ws_direction_topbottom_opacity": 1.0,
+        "ws_direction_frontback_invert": 0,
+        "ws_direction_frontback_blendmode": 1,
+        "ws_direction_frontback_opacity": 0.0,
+        "ws_opacity": 0.0,
+        "position_invert": 0,
+        "position_balance": 0.5,
+        "position_contrast": 0.0,
+        "position_brightness": 0.0,
+        "position_blendmode": 1,
+        "position_direction_rightleft_invert": 0,
+        "position_direction_rightleft_blendmode": 1,
+        "position_direction_rightleft_opacity": 0.0,
+        "position_direction_topbottom_invert": 0,
+        "position_direction_topbottom_blendmode": 1,
+        "position_direction_topbottom_opacity": 1.0,
+        "position_direction_frontback_invert": 0,
+        "position_direction_frontback_blendmode": 1,
+        "position_direction_frontback_opacity": 0.0,
+        "position_opacity": 0.0,
+        "thickness_invert": 0,
+        "thickness_blur": 0.0,
+        "thickness_contrast": 0.0,
+        "thickness_brightness": 0.0,
+        "thickness_opacity": 0.0,
+        "microdetails_height": 0,
+        "microdetails_normal": 0,
+        "microdetails_curvature_type": 1,
+        "microdetails_curvature_intensity": 1.0,
+        "microdetails_height_details_intensity": 1.0,
+        "microdetails_ao_radius": 0.30000001192092896,
+        "microdetails_ao_depth": 0.05000000074505806
+      }
+    },
+    "mg_curvature": {
+      "usage": "generator",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "mg_curvature/mg_curvature"
+      },
+      "image_inputs": [
+        "texture",
+        "micro_normal",
+        "micro_height",
+        "curvature",
+        "world_space_normals",
+        "position"
+      ],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "global_invert": 0,
+        "global_blur": 0.0,
+        "global_balance": 0.5,
+        "global_contrast": 0.0,
+        "curvature_invert": 0,
+        "curvature_mode": 1,
+        "curvature_sharp": 1.0,
+        "curvature_fine": 0.8999999761581421,
+        "curvature_soft": 0.75,
+        "curvature_medium": 0.5,
+        "curvature_large": 0.25,
+        "curvature_big": 0.15000000596046448,
+        "curvature_huge": 0.10000000149011612,
+        "curvature_contrast": 0.0,
+        "curvature_brightness": 0.0,
+        "visibleifTexture": 0,
+        "texture_opacity": 0.0,
+        "texutre_invert": 0,
+        "texture_grayscale_mode": 2,
+        "texture_blendmode": 7,
+        "texture_scale": 1.0,
+        "texture_contrast": 0.0,
+        "texture_brightness": 0.0,
+        "texture_triplanar": 0,
+        "texture_triplanar_contrast": 0.5,
+        "visibleifMicro": 0,
+        "microdetails_height": 1,
+        "microdetails_normal": 1,
+        "microdetails_curvature_type": 1,
+        "microdetails_curvature_intensity": 1.0,
+        "microdetails_height_details_intensity": 1.0
+      }
+    },
+    "mg_ambient_occlusion": {
+      "usage": "generator",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "mg_ambient_occlusion/mg_ambient_occlusion"
+      },
+      "image_inputs": [
+        "texture",
+        "micro_normal",
+        "micro_height",
+        "ambient_occlusion",
+        "world_space_normals",
+        "position"
+      ],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "global_invert": 0,
+        "global_blur": 0.0,
+        "global_balance": 0.5,
+        "global_contrast": 0.0,
+        "ao_invert": 0,
+        "ao_blur": 0.0,
+        "ao_balance": 0.5,
+        "ao_contrast": 0.0,
+        "visibleifTexture": 0,
+        "texture_opacity": 0.0,
+        "texutre_invert": 0,
+        "texture_grayscale_mode": 2,
+        "texture_blendmode": 7,
+        "texture_scale": 1.0,
+        "texture_contrast": 0.0,
+        "texture_brightness": 0.0,
+        "texture_triplanar": 0,
+        "texture_triplanar_contrast": 0.5,
+        "visibleifMicro": 0,
+        "microdetails_height": 1,
+        "microdetails_normal": 1,
+        "microdetails_ao_radius": 0.30000001192092896,
+        "microdetails_ao_depth": 0.05000000074505806
+      }
+    },
+    "mg_metal_edge_wear": {
+      "usage": "generator",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "mg_metal_edge_wear/mg_metal_edge_wear"
+      },
+      "image_inputs": [
+        "world_space_normals",
+        "position",
+        "grunge",
+        "curvature",
+        "ambient_occlusion",
+        "micro_normal",
+        "micro_height"
+      ],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "invert": 0,
+        "Wear_Level": 0.75,
+        "Wear_Contrast": 0.5,
+        "Use_Triplanar": 0,
+        "Triplanar_Blending_Contrast": 0.5,
+        "Grunge_Amount": 0.30000001192092896,
+        "grunge_scale": 4,
+        "Use_Custom_Grunge": 0,
+        "Edges_Smoothness": 1.0,
+        "Ambient_Occlusion_Masking": 0.5,
+        "Curvature_Weight": 1.0,
+        "Micro_Details_Micro_Height": 0,
+        "Micro_Details_Micro_Normal": 0,
+        "Micro_Details_Curvature_Type": 1,
+        "Micro_Details_Curvature_Intensity": 0.5,
+        "Micro_Details_Height_Details_Intensity": 1.0,
+        "Micro_Details_AO_Radius": 0.30000001192092896,
+        "Micro_Details_AO_Depth": 0.05000000074505806
+      }
+    },
+    "3d_linear_gradient": {
+      "usage": "generator",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "3d_linear_gradient/3d_linear_gradient"
+      },
+      "image_inputs": [
+        "position"
+      ],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "invert": 0,
+        "Position": 0.5,
+        "contrast": 0.0,
+        "point_1_world": "<substance_painter.colormanagement.Color object at 0x0000025184ED1810>",
+        "point_2_world": "<substance_painter.colormanagement.Color object at 0x0000025184ED1850>"
+      }
+    },
+    "mg_world_space_normals": {
+      "usage": "generator",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "mg_world_space_normals/mg_world_space_normals"
+      },
+      "image_inputs": [
+        "texture",
+        "world_space_normals",
+        "position"
+      ],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "global_invert": 0,
+        "global_blur": 0.0,
+        "global_balance": 0.5,
+        "global_contrast": 0.0,
+        "ws_invert": 0,
+        "ws_blur": 0.0,
+        "ws_balance": 0.5,
+        "ws_contrast": 0.0,
+        "ws_brightness": 0.0,
+        "ws_direction_rightleft_invert": 0,
+        "ws_direction_rightleft_blendmode": 1,
+        "ws_direction_rightleft_opacity": 0.0,
+        "ws_direction_topbottom_invert": 0,
+        "ws_direction_topbottom_blendmode": 1,
+        "ws_direction_topbottom_opacity": 1.0,
+        "ws_direction_frontback_invert": 0,
+        "ws_direction_frontback_blendmode": 1,
+        "ws_direction_frontback_opacity": 0.0,
+        "visibleifTexture": 0,
+        "texture_opacity": 0.0,
+        "texutre_invert": 0,
+        "texture_grayscale_mode": 2,
+        "texture_blendmode": 7,
+        "texture_scale": 1.0,
+        "texture_contrast": 0.0,
+        "texture_brightness": 0.0,
+        "texture_triplanar": 0,
+        "texture_triplanar_contrast": 0.5
+      }
+    },
+    "light": {
+      "usage": "generator",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "light/light"
+      },
+      "image_inputs": [
+        "world_space_normals",
+        "position"
+      ],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "invert": 0,
+        "Horizontal_Angle": 0.25,
+        "Vertical_Angle": 0.125,
+        "Highlight_Glossiness": 0.5,
+        "Highlight_Level": 0.0,
+        "light_attenuation": 0.25
+      }
+    },
+    "noise_cells_1": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "noise_cells_1/ratio_cells_1"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "invert": 0,
+        "balance": 0.5,
+        "contrast": 0.0,
+        "non_square_expansion": 0,
+        "scale": 32,
+        "disorder": 0.0
+      }
+    },
+    "noise_cells_2": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "noise_cells_2/ratio_cells_2"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "invert": 0,
+        "balance": 0.5,
+        "contrast": 0.0,
+        "non_square_expansion": 0,
+        "scale": 32,
+        "edge_width": 2.0,
+        "disorder": 0.0
+      }
+    },
+    "noise_cells_4": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "noise_cells_4/ratio_cells_4"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "invert": 0,
+        "balance": 0.5,
+        "contrast": 0.0,
+        "non_square_expansion": 0,
+        "scale": 32,
+        "disorder": 0.0,
+        "color_source": 0,
+        "pseudo_random_seed": 0
+      }
+    },
+    "noise_anisotropic_noise": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "noise_anisotropic_noise/ratio_anisotropic_noise"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "invert": 0,
+        "balance": 0.5,
+        "contrast": 0.0,
+        "non_square_expansion": 0,
+        "X_Amount": 4,
+        "Y_Amount": 256,
+        "y_amount_by_resolution": 0,
+        "rotate": 0,
+        "smoothness": 1.0,
+        "smoothness_interpolation": 0.5
+      }
+    },
+    "noise_directional_noise_2": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "noise_directional_noise_2/ratio_directional_noise_2"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "invert": 0,
+        "balance": 0.5,
+        "contrast": 0.0,
+        "non_square_expansion": 0,
+        "scale": 1,
+        "disorder": 0.0,
+        "angle": 0.0,
+        "angle_random": 0.0
+      }
+    },
+    "noise_directional_noise_3": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "noise_directional_noise_3/ratio_directional_noise_3"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "invert": 0,
+        "balance": 0.5,
+        "contrast": 0.0,
+        "non_square_expansion": 0,
+        "scale": 1,
+        "disorder": 0.0,
+        "angle": 0.0,
+        "angle_random": 0.0
+      }
+    },
+    "noise_clouds_1": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "noise_clouds_1/ratio_clouds_1"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "invert": 0,
+        "balance": 0.5,
+        "contrast": 0.0,
+        "non_square_expansion": 0,
+        "scale": 1,
+        "disorder": 0.0
+      }
+    },
+    "noise_clouds_2": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "noise_clouds_2/ratio_clouds_2"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "invert": 0,
+        "balance": 0.5,
+        "contrast": 0.0,
+        "non_square_expansion": 0,
+        "scale": 1,
+        "disorder": 0.0
+      }
+    },
+    "wood_01": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "wood_01/wood_01"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "diffuse"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "hardness": 0.5,
+        "invert": 0,
+        "knots": 1.0
+      }
+    },
+    "grunge_brushed": {
+      "usage": "procedural",
+      "resource_id": {
+        "context": "starter_assets",
+        "name": "grunge_brushed/grunge_brushed"
+      },
+      "image_inputs": [],
+      "image_outputs": [
+        "output"
+      ],
+      "params": {
+        "$randomseed": 0,
+        "balance": 0.5,
+        "contrast": 0.0,
+        "invert": 0,
+        "brush_pattern": 0.0,
+        "random_mode": 1,
+        "rotation_variation": 15.0
+      }
+    }
+  }
+}
