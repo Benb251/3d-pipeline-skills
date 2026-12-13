@@ -17,7 +17,8 @@ Turns a textured `.blend` asset into AAA studio beauty shots, neutral AO clay + 
    - Supports `--mode all|stills|breakdowns|turntable`, `--resume` (skip completed turntable frames), `--cooldown-sec` (inter-frame GPU/PSU breathing delay), and `use_persistent_data = True` during turntable loops.
 2. **`scripts/encode_turntable.py`**: Encodes turntable PNG sequence to High-Profile H.264 `.mp4` (`libx264`, `yuv420p`, `crf 16`) via `ffmpeg` and generates an 8-angle verification contact strip (`qc_turntable_strip.png`).
 3. **`scripts/compose_presentation.py`**: Composes the `2880x1780` ArtStation portfolio sheet (`*_presentation.png`) combining Hero Beauty, Back/3-Quarter, Macro Close-up, Clay + Cavity AO, Quad Wireframe, spec telemetry pills, and a bottom 5-panel PBR Map + Interior QC strip (`--textures-dir`), or `2560x1500` 5-panel layout without `--textures-dir`.
-4. **`scripts/gate_audit_render.py`**: Audits resolution, exposure/specular clipping (`<= 1.5%` default, `15%` for `bright_product_white`), crushed blacks, cyclorama-aware framing bounding-box fill ratio (`0.35–0.96`), presentation resolution, and MP4 stream validity (`codec`, exact `nb_frames`, `duration_sec`) via `ffprobe`, writing `render_audit.json`.
+4. **`scripts/gate_audit_render.py`**: Audits resolution, exposure/specular clipping (`<= 1.5%` default, `15%` for `bright_product_white`), crushed blacks, cyclorama-aware framing bounding-box fill ratio (`0.35–0.96`), presentation resolution, optional MP4 stream validity, and **cross-skill provenance** (`qc_audit.json` + matching `pbr_audit.json` + `.spp` matching `textures_dir`, unless `--allow-standalone-render`), writing `render_audit.json`.
+5. **`scripts/verify_full_pipeline.py`**: Mandatory end-to-end 3-skill validator verifying Modeling (`qc_audit.json`), Painter (`.spp` + `pbr_audit.json` + `paint_spec.json` craft), Rendering (`render_manifest.json` + `*_presentation.png` + `render_audit.json`), and exact path provenance (`render_manifest.textures_dir == pbr_audit.export_dir`) in one pass (`full_pipeline_audit.json`).
 
 ## Execution Commands (Default: Stills Only — No 360 Turntable)
 Run directly in Blender 5.2 LTS (`--factory-startup --python-exit-code 1`) or via `blender-modeling/scripts/blender_runner.py`.
@@ -26,6 +27,7 @@ By default, **only render static beauty stills, breakdowns, and the ArtStation p
 & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python-exit-code 1 --python C:\Users\frog\.gemini\config\skills\blender-rendering\scripts\render_studio.py -- --spec <render_spec.json> --mode stills
 python C:\Users\frog\.gemini\config\skills\blender-rendering\scripts\compose_presentation.py --manifest <output_dir>\render_manifest.json --out <export_dir>\<asset>_presentation.png --textures-dir <textures_dir> --title "<Title>" --subtitle "<Subtitle>" --spec-badge "<Badge>"
 python C:\Users\frog\.gemini\config\skills\blender-rendering\scripts\gate_audit_render.py --manifest <output_dir>\render_manifest.json --presentation <export_dir>\<asset>_presentation.png --out-json <output_dir>\render_audit.json
+python C:\Users\frog\.gemini\config\skills\blender-rendering\scripts\verify_full_pipeline.py --work-dir D:\Blender\work\<asset>
 ```
 Optional 360° turntable pass (only when requested):
 ```powershell

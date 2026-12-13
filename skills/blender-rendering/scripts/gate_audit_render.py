@@ -139,12 +139,16 @@ def main() -> int:
     parser.add_argument("--mp4", default=None, help="Path to turntable MP4")
     parser.add_argument("--presentation", default=None, help="Path to composed presentation PNG")
     parser.add_argument("--max-clipped", type=float, default=1.5, help="Max allowed clipped-white %% (default 1.5)")
+    parser.add_argument("--qc-audit", default=None, help="Optional explicit qc_audit.json path (auto-discovered from work_dir/qc/qc_audit.json)")
+    parser.add_argument("--pbr-audit", default=None, help="Optional explicit pbr_audit.json path (auto-discovered from work_dir/substance*/pbr_audit*.json)")
     parser.add_argument("--allow-no-presentation", action="store_true", help="Allow omitting --presentation sheet check")
     parser.add_argument("--allow-no-breakdown", action="store_true", help="Allow missing clay/wire breakdowns or render_studio metadata")
+    parser.add_argument("--allow-standalone-render", action="store_true", help="Skip cross-skill check requiring qc_audit.json + pbr_audit.json + .spp")
     parser.add_argument("--out-json", required=True, help="Output render_audit.json")
     args = parser.parse_args()
 
-    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    manifest_path = Path(args.manifest).resolve()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     preset_name = manifest.get("lighting_preset", "")
     max_clipped = 15.0 if preset_name == "bright_product_white" else float(args.max_clipped)
 
@@ -154,9 +158,59 @@ def main() -> int:
         "images": {},
         "presentation": {},
         "turntable_video": {},
+        "cross_skill": {},
         "errors": [],
         "warnings": [],
     }
+
+    if not args.allow_standalone_render:
+        work_dir = manifest_path.parent.parent
+        qc_p = Path(args.qc_audit).resolve() if args.qc_audit else (work_dir / "qc" / "qc_audit.json")
+        if not qc_p.is_file():
+            report["errors"].append(f"Cross-skill lock: missing blender-modeling qc_audit.json at {qc_p}")
+            report["status"] = "FAIL"
+        else:
+            qc_d = json.loads(qc_p.read_text(encoding="utf-8"))
+            report["cross_skill"]["qc_audit"] = {"file": str(qc_p), "status": qc_d.get("status")}
+            if qc_d.get("status") != "PASS":
+                report["errors"].append(f"Cross-skill lock: qc_audit.json status={qc_d.get('status')}")
+                report["status"] = "FAIL"
+
+        pbr_p = Path(args.pbr_audit).resolve() if args.pbr_audit else None
+        rm_tex = manifest.get("textures_dir")
+        if pbr_p is None:
+            cands = sorted(work_dir.glob("substance*/pbr_audit*.json"), key=lambda x: x.stat().st_mtime, reverse=True)
+            if rm_tex:
+                rm_norm = str(Path(rm_tex).resolve()).lower()
+                for c in cands:
+                    cd = json.loads(c.read_text(encoding="utf-8"))
+                    if cd.get("export_dir") and str(Path(cd["export_dir"]).resolve()).lower() == rm_norm:
+                        pbr_p = c
+                        break
+            if pbr_p is None and cands:
+                pbr_p = cands[0]
+        if pbr_p is None or not pbr_p.is_file():
+            report["errors"].append(f"Cross-skill lock: missing substance-painter pbr_audit.json under {work_dir}\\substance*")
+            report["status"] = "FAIL"
+        else:
+            pbr_d = json.loads(pbr_p.read_text(encoding="utf-8"))
+            spps = [sp for sp in pbr_p.parent.glob("*.spp") if sp.is_file() and sp.stat().st_size >= 100_000]
+            report["cross_skill"]["pbr_audit"] = {
+                "file": str(pbr_p),
+                "status": pbr_d.get("status"),
+                "export_dir": pbr_d.get("export_dir"),
+                "spp_count": len(spps),
+            }
+            if pbr_d.get("status") != "PASS" or pbr_d.get("errors"):
+                report["errors"].append(f"Cross-skill lock: pbr_audit status={pbr_d.get('status')} errors={pbr_d.get('errors')}")
+                report["status"] = "FAIL"
+            if not spps:
+                report["errors"].append(f"Cross-skill lock: missing saved Substance .spp project in {pbr_p.parent}")
+                report["status"] = "FAIL"
+            if rm_tex and pbr_d.get("export_dir"):
+                if str(Path(rm_tex).resolve()).lower() != str(Path(pbr_d["export_dir"]).resolve()).lower():
+                    report["errors"].append(f"Cross-skill lock: render textures_dir ({rm_tex}) != pbr_audit export_dir ({pbr_d['export_dir']})")
+                    report["status"] = "FAIL"
 
     if not args.allow_no_breakdown:
         if not manifest.get("hdri_used") or not manifest.get("lighting_preset"):
