@@ -28,6 +28,7 @@ import substance_painter.source as sp_src
 import substance_painter.textureset as sp_ts
 
 from PySide6.QtCore import QTimer, QUrl
+from PySide6.QtWidgets import QApplication
 
 
 _RUNNER: Optional["BatchRunner"] = None
@@ -1053,6 +1054,13 @@ class BatchRunner:
         self._done = False
 
     def start(self) -> None:
+        if os.environ.get("SP_HIDE_WINDOW", "0") == "1":
+            try:
+                for w in QApplication.topLevelWidgets():
+                    if w.isVisible():
+                        w.showMinimized()
+            except Exception:
+                pass
         _log("Waiting for shelves to finish crawling...")
         QTimer.singleShot(300, self._poll_shelves)
 

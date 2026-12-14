@@ -39,6 +39,7 @@ def main() -> int:
     parser.add_argument("--result", default=None, help="Output job_result.json path (default: sibling of spec)")
     parser.add_argument("--painter-exe", default=None, help="Override Adobe Substance 3D Painter.exe path")
     parser.add_argument("--timeout", type=int, default=600, help="Subprocess timeout in seconds (default 600)")
+    parser.add_argument("--show-window", action="store_true", help="Show Substance Painter window instead of launching hidden on Windows")
     args = parser.parse_args()
 
     spec_path = Path(args.spec).resolve()
@@ -61,6 +62,7 @@ def main() -> int:
     )
     env["SP_BATCH_SPEC"] = str(spec_path)
     env["SP_BATCH_RESULT"] = str(result_path)
+    env["SP_HIDE_WINDOW"] = "0" if args.show_window else "1"
 
     log_path = result_path.with_name("painter_stdout.log")
     cmd = [str(painter_exe), "--disable-version-checking"]
@@ -69,14 +71,20 @@ def main() -> int:
     print(f"[painter_runner] Spec: {spec_path}")
     print(f"[painter_runner] Plugin dir: {plugin_dir}")
 
+    run_kwargs: dict = {
+        "env": env,
+        "capture_output": True,
+        "text": True,
+        "timeout": args.timeout,
+    }
+    if sys.platform == "win32" and not args.show_window:
+        startupinfo = subprocess.STARTUPINFO()
+        startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        startupinfo.wShowWindow = 0  # SW_HIDE
+        run_kwargs["startupinfo"] = startupinfo
+
     try:
-        proc = subprocess.run(
-            cmd,
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=args.timeout,
-        )
+        proc = subprocess.run(cmd, **run_kwargs)
     except subprocess.TimeoutExpired as exc:
         log_path.write_text((exc.stdout or "") + "\n--- STDERR ---\n" + (exc.stderr or ""), encoding="utf-8", errors="replace")
         print(f"ERROR: Painter timed out after {args.timeout}s. Log: {log_path}", file=sys.stderr)

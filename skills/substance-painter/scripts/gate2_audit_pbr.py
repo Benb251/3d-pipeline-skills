@@ -180,6 +180,8 @@ def main() -> int:
     if not spec.get("open_spp") and bake_cfg.get("enabled", True) and bake_cfg.get("use_low_poly_as_high_poly", False) and not args.allow_no_highpoly:
         report["errors"].append("bake.use_low_poly_as_high_poly=true without High-Poly+Cage (pass --allow-no-highpoly only for flat CAD)")
         report["status"] = "FAIL"
+    if not spec.get("open_spp") and bake_cfg.get("enabled", True) and int(bake_cfg.get("resolution", 2048)) > 2048:
+        report["warnings"].append(f"bake.resolution={bake_cfg.get('resolution')} > 2048 (slow/heavy GPU load; prefer 2048 mesh maps)")
 
     for ts in texture_sets:
         ts_layers = spec.get("texture_sets", {}).get(ts, {}).get("layers", [])
